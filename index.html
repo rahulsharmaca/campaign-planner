@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign Planner</title>
+<meta name="claude:search" content="Campaign Planner is a simple website for brand managers in India to plan marketing campaigns. It opens on a home page with three areas: market research notes, campaign planning with indicative cost ranges, and campaign performance against plan. Also called a campaign planning tool or marketing campaign tracker.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+  body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #F8FAFC; color: #111827; margin: 0; }
+  [hidden] { display: none !important; }
+  .card { background: #fff; border: 1px solid #eef2f7; border-radius: 24px; }
+  .btn-primary { background: #2563eb; color: #fff; border-radius: 12px; padding: 14px 24px; font-weight: 600; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary { background: #fff; color: #374151; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 24px; font-weight: 600; }
+  .btn-secondary:hover { border-color: #cbd5e1; }
+  input, textarea { width: 100%; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; font: inherit; color: #111827; }
+  input:focus, textarea:focus { outline: 2px solid #bfdbfe; border-color: #2563eb; }
+  label.field { display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 16px;">
+
+  <header class="flex items-center justify-between" style="height: 64px; border-bottom: 1px solid #eef2f7; background: #fff; margin: 0 -16px; padding: 0 16px;">
+    <button id="nav-home" type="button" class="flex items-center gap-2" style="background: none; border: 0; cursor: pointer;">
+      <span style="width: 32px; height: 32px; background: #2563eb; border-radius: 8px; display: inline-block;"></span>
+      <span style="font-weight: 700; font-size: 18px; color: #111827;">Campaign Planner</span>
+    </button>
+    <button id="nav-back" type="button" class="btn-secondary" style="padding: 8px 14px; font-size: 14px;" hidden>Back to home</button>
+  </header>
+
+  <!-- HOME -->
+  <main id="view-home" class="py-12">
+    <section class="text-center" style="max-width: 760px; margin: 0 auto;">
+      <h1 style="font-size: clamp(32px, 6vw, 56px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance;">
+        Plan the campaign.<br><span style="color: #2563eb;">Protect the launch.</span>
+      </h1>
+      <p style="margin: 20px auto 32px; font-size: 18px; color: #4b5563; max-width: 600px;">
+        Plan your marketing campaigns, understand your market, and track what works, all in one place.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3">
+        <button type="button" class="btn-primary" data-go="planning">Start a campaign</button>
+        <button type="button" class="btn-secondary" data-go="research">Explore research</button>
+      </div>
+    </section>
+
+    <section class="grid gap-5 mt-14" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+      <div class="card p-7">
+        <h3 style="font-size: 20px; font-weight: 700; margin: 0 0 8px;">Market Research</h3>
+        <p style="color: #4b5563; margin: 0 0 20px;">Dive deep into customer needs and competitor strategies before you build your plan.</p>
+        <button type="button" class="btn-secondary" data-go="research">Start research</button>
+      </div>
+      <div class="card p-7">
+        <h3 style="font-size: 20px; font-weight: 700; margin: 0 0 8px;">Campaign Planning</h3>
+        <p style="color: #4b5563; margin: 0 0 20px;">Map out your objectives, channels, and timelines, with indicative cost ranges.</p>
+        <button type="button" class="btn-secondary" data-go="planning">Create plan</button>
+      </div>
+      <div class="card p-7">
+        <h3 style="font-size: 20px; font-weight: 700; margin: 0 0 8px;">Campaign Performance</h3>
+        <p style="color: #4b5563; margin: 0 0 20px;">Record actual results and see what is working against your plan.</p>
+        <button type="button" class="btn-secondary" data-go="performance">View metrics</button>
+      </div>
+    </section>
+
+    <section class="card p-6 mt-14">
+      <svg viewBox="0 0 640 180" role="img" aria-label="Placeholder chart" style="width: 100%; height: auto; display: block;">
+        <rect x="40" y="110" width="80" height="50" rx="8" fill="#dbeafe"/>
+        <rect x="160" y="80" width="80" height="80" rx="8" fill="#93c5fd"/>
+        <rect x="280" y="40" width="80" height="120" rx="8" fill="#2563eb"/>
+        <rect x="400" y="90" width="80" height="70" rx="8" fill="#bfdbfe"/>
+        <rect x="520" y="60" width="80" height="100" rx="8" fill="#60a5fa"/>
+      </svg>
+      <p style="text-align: center; color: #6b7280; font-size: 14px; margin: 12px 0 0;">Placeholder illustration</p>
+    </section>
+  </main>
+
+  <!-- RESEARCH -->
+  <main id="view-research" class="py-12" hidden>
+    <h1 style="font-size: 32px; font-weight: 800; margin: 0 0 8px;">Market Research</h1>
+    <p style="color: #4b5563; margin: 0 0 28px;">Write down what you know about customers, competitors and opportunities.</p>
+    <div class="grid gap-5" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+      <div class="card p-6">
+        <label class="field" for="r-needs">Customer needs</label>
+        <textarea id="r-needs" rows="8" placeholder="What are the top pain points your audience faces?"></textarea>
+      </div>
+      <div class="card p-6">
+        <label class="field" for="r-comp">Competitor offerings</label>
+        <textarea id="r-comp" rows="8" placeholder="What do competitors do well? Where are the gaps?"></textarea>
+      </div>
+      <div class="card p-6">
+        <label class="field" for="r-opp">Market opportunities</label>
+        <textarea id="r-opp" rows="8" placeholder="Which festive seasons, trends or segments offer growth?"></textarea>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row justify-end gap-3 mt-6">
+      <button type="button" class="btn-secondary" id="r-pdf">Download as PDF</button>
+      <button type="button" class="btn-primary" id="r-save">Save research notes</button>
+    </div>
+    <p id="r-msg" style="color: #6b7280; font-size: 14px; text-align: right; margin-top: 12px;" hidden></p>
+  </main>
+
+  <!-- PLANNING -->
+  <main id="view-planning" class="py-12" hidden>
+    <div style="max-width: 680px; margin: 0 auto;">
+      <h1 style="font-size: 32px; font-weight: 800; margin: 0 0 8px;">Campaign Planning</h1>
+      <p style="color: #4b5563; margin: 0 0 28px;">Set out who you are reaching, what you will say, and when.</p>
+
+      <div class="card p-6 mb-5 grid gap-5">
+        <div><label class="field" for="p-name">Product or service name</label><input id="p-name" type="text"></div>
+        <div><label class="field" for="p-obj">Campaign objective</label><input id="p-obj" type="text" placeholder="e.g. Increase brand awareness"></div>
+        <div><label class="field" for="p-aud">Target audience</label><input id="p-aud" type="text" placeholder="e.g. Working professionals in urban India"></div>
+        <div><label class="field" for="p-msg">Key message</label><textarea id="p-msg" rows="3"></textarea></div>
+        <div>
+          <span class="field">Channels</span>
+          <div class="flex flex-wrap gap-3">
+            <label style="display:flex; gap:8px; align-items:center; background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:10px 14px; font-weight:500;"><input type="checkbox" class="p-ch" style="width:auto;"> Instagram</label>
+            <label style="display:flex; gap:8px; align-items:center; background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:10px 14px; font-weight:500;"><input type="checkbox" class="p-ch" style="width:auto;"> Google Ads</label>
+            <label style="display:flex; gap:8px; align-items:center; background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:10px 14px; font-weight:500;"><input type="checkbox" class="p-ch" style="width:auto;"> Email</label>
+            <label style="display:flex; gap:8px; align-items:center; background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:10px 14px; font-weight:500;"><input type="checkbox" class="p-ch" style="width:auto;"> WhatsApp</label>
+          </div>
+        </div>
+        <div class="grid gap-4" style="grid-template-columns: 1fr 1fr;">
+          <div><label class="field" for="p-start">Start date</label><input id="p-start" type="date"></div>
+          <div><label class="field" for="p-end">End date</label><input id="p-end" type="date"></div>
+        </div>
+      </div>
+
+      <div class="card p-6 mb-5">
+        <h2 style="font-size: 18px; font-weight: 700; margin: 0 0 16px;">Campaign timeline</h2>
+        <svg viewBox="0 0 600 80" role="img" aria-label="Placeholder timeline" style="width:100%; height:auto; display:block;">
+          <line x1="30" y1="40" x2="570" y2="40" stroke="#bfdbfe" stroke-width="4"/>
+          <circle cx="60" cy="40" r="9" fill="#2563eb"/>
+          <circle cx="300" cy="40" r="9" fill="#2563eb"/>
+          <circle cx="540" cy="40" r="9" fill="#2563eb"/>
+        </svg>
+        <p style="color:#6b7280; font-size:14px; margin:8px 0 0;">Launch, mid-point check and wrap-up appear once dates are set.</p>
+      </div>
+
+      <div class="card p-6 mb-5">
+        <h2 style="font-size: 18px; font-weight: 700; margin: 0 0 6px;">Cost estimate</h2>
+        <p style="color:#6b7280; font-size:14px; margin: 0 0 16px;">Indicative range, not a quote. Ranges use only the channels, duration and audience you enter.</p>
+        <div style="background:#eff6ff; border:1px solid #dbeafe; border-radius:16px; padding:20px;">
+          <p id="cost-text" style="margin:0; font-weight:600; color:#1e3a8a;">Choose at least one channel and both dates to see a range.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 mt-4">
+          <button type="button" class="btn-secondary" id="p-suggest">Suggest cost ranges</button>
+          <button type="button" class="btn-secondary" id="p-request">Request a final estimate</button>
+        </div>
+        <form id="p-form" class="grid gap-4 mt-5" hidden>
+          <div><label class="field" for="f-name">Name</label><input id="f-name" type="text" required></div>
+          <div><label class="field" for="f-company">Company</label><input id="f-company" type="text"></div>
+          <div><label class="field" for="f-email">Contact email</label><input id="f-email" type="email" required></div>
+          <button type="submit" class="btn-primary">Send request</button>
+          <p id="f-msg" style="color:#6b7280; font-size:14px; margin:0;" hidden></p>
+        </form>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" class="btn-primary" id="p-save">Save campaign</button>
+      </div>
+      <p id="p-msg-out" style="color:#6b7280; font-size:14px; text-align:right; margin-top:12px;" hidden></p>
+    </div>
+  </main>
+
+  <!-- PERFORMANCE -->
+  <main id="view-performance" class="py-12" hidden>
+    <h1 style="font-size: 32px; font-weight: 800; margin: 0 0 8px;">Campaign Performance</h1>
+    <p style="color: #4b5563; margin: 0 0 28px;">Compare what you planned with what actually happened.</p>
+
+    <div class="card overflow-x-auto mb-5">
+      <table style="width:100%; border-collapse:collapse; min-width: 420px;">
+        <thead>
+          <tr style="background:#f8fafc; text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:#6b7280;">
+            <th style="padding:14px 20px;">Metric</th><th style="padding:14px 20px;">Planned</th><th style="padding:14px 20px;">Actual</th><th style="padding:14px 20px;">Difference</th>
+          </tr>
+        </thead>
+        <tbody style="font-size:15px;">
+          <tr style="border-top:1px solid #f1f5f9;"><td style="padding:16px 20px; font-weight:600;">Reach</td><td style="padding:16px 20px; color:#9ca3af;">—</td><td style="padding:16px 20px; color:#9ca3af;">—</td><td style="padding:16px 20px; color:#9ca3af;">—</td></tr>
+          <tr style="border-top:1px solid #f1f5f9;"><td style="padding:16px 20px; font-weight:600;">Clicks</td><td style="padding:16px 20px; color:#9ca3af;">—</td><td style="padding:16px 20px; color:#9ca3af;">—</td><td style="padding:16px 20px; color:#9ca3af;">—</td></tr>
+          <tr style="border-top:1px solid #f1f5f9;"><td style="padding:16px 20px; font-weight:600;">Leads</td><td style="padding:16px 20px; color:#9ca3af;">—</td><td style="padding:16px 20px; color:#9ca3af;">—</td><td style="padding:16px 20px; color:#9ca3af;">—</td></tr>
+          <tr style="border-top:1px solid #f1f5f9;"><td style="padding:16px 20px; font-weight:600;">Spend (₹)</td><td style="padding:16px 20px; color:#9ca3af;">—</td><td style="padding:16px 20px; color:#9ca3af;">—</td><td style="padding:16px 20px; color:#9ca3af;">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card p-6 mb-5">
+      <h2 style="font-size: 18px; font-weight: 700; margin: 0 0 16px;">Planned vs actual</h2>
+      <svg viewBox="0 0 600 200" role="img" aria-label="Placeholder bar chart comparing planned and actual" style="width:100%; height:auto; display:block;">
+        <rect x="60" y="120" width="60" height="60" rx="6" fill="#e5e7eb"/>
+        <rect x="130" y="80" width="60" height="100" rx="6" fill="#2563eb"/>
+        <rect x="260" y="90" width="60" height="90" rx="6" fill="#e5e7eb"/>
+        <rect x="330" y="50" width="60" height="130" rx="6" fill="#2563eb"/>
+        <rect x="460" y="140" width="60" height="40" rx="6" fill="#e5e7eb"/>
+        <rect x="530" y="110" width="60" height="70" rx="6" fill="#2563eb"/>
+      </svg>
+      <p style="color:#6b7280; font-size:14px; margin:8px 0 0;">Grey shows planned, blue shows actual. Placeholder values.</p>
+    </div>
+
+    <div class="flex justify-end">
+      <button type="button" class="btn-primary" id="perf-record">Record results</button>
+    </div>
+    <p id="perf-msg" style="color:#6b7280; font-size:14px; text-align:right; margin-top:12px;" hidden></p>
+  </main>
+
+  <footer class="flex flex-col sm:flex-row justify-between gap-4 py-10" style="border-top:1px solid #eef2f7; color:#6b7280; font-size:14px;">
+    <span style="font-weight:600; color:#9ca3af;">Campaign Planner</span>
+    <span>About · Contact · Privacy</span>
+    <span>Designed by Rahul Sharma</span>
+  </footer>
+</div>
+
+<div id="assist" style="position: fixed; right: 16px; bottom: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 50;">
+  <p id="assist-msg" role="status" style="background:#111827; color:#fff; font-size:14px; border-radius:12px; padding:10px 14px; margin:0; max-width:260px;" hidden></p>
+  <div id="ask-box" hidden style="background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:14px; width:280px; box-shadow:0 12px 30px rgba(17,24,39,0.12);">
+    <label for="ask-input" style="display:block; font-size:14px; font-weight:600; color:#374151; margin-bottom:8px;">Ask a question</label>
+    <textarea id="ask-input" rows="3" placeholder="e.g. How do I plan a festive season campaign?" style="font-size:14px; padding:10px 12px;"></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+      <button type="button" id="ask-close" style="background:none; border:0; color:#6b7280; font-weight:600; padding:8px 10px; cursor:pointer;">Close</button>
+      <button type="button" id="ask-send" class="btn-primary" style="padding:8px 14px; font-size:14px;">Send</button>
+    </div>
+  </div>
+  <button type="button" id="chat-btn" aria-label="Open chat (coming soon)" title="Chat (coming soon)" style="width:52px; height:52px; border-radius:999px; border:0; background:#2563eb; color:#fff; cursor:pointer; box-shadow:0 8px 20px rgba(37,99,235,0.3); display:flex; align-items:center; justify-content:center;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+  <button type="button" id="voice-btn" aria-label="Start voice chat (coming soon)" title="Voice chat (coming soon)" style="width:52px; height:52px; border-radius:999px; border:0; background:#111827; color:#fff; cursor:pointer; box-shadow:0 8px 20px rgba(17,24,39,0.25); display:flex; align-items:center; justify-content:center;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+  </button>
+</div>
+
+<script>
+(function () {
+  var views = ['home', 'research', 'planning', 'performance'];
+  function show(name) {
+    views.forEach(function (v) {
+      document.getElementById('view-' + v).hidden = (v !== name);
+    });
+    document.getElementById('nav-back').hidden = (name === 'home');
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-go')); });
+  });
+  document.getElementById('nav-home').addEventListener('click', function () { show('home'); });
+  document.getElementById('nav-back').addEventListener('click', function () { show('home'); });
+
+  function note(id, text) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.hidden = false;
+  }
+
+  document.getElementById('r-save').addEventListener('click', function () {
+    note('r-msg', 'Placeholder: research notes are not stored yet.');
+  });
+  document.getElementById('r-pdf').addEventListener('click', function () {
+    note('r-msg', 'Placeholder: PDF download is not available yet.');
+  });
+
+  document.getElementById('p-suggest').addEventListener('click', function () {
+    var checked = document.querySelectorAll('.p-ch:checked').length;
+    var s = document.getElementById('p-start').value;
+    var e = document.getElementById('p-end').value;
+    var out = document.getElementById('cost-text');
+    if (checked === 0 || !s || !e) {
+      out.textContent = 'Choose at least one channel and both dates to see a range.';
+    } else {
+      out.textContent = 'Indicative range: placeholder for ' + checked + ' channel' + (checked > 1 ? 's' : '') + ' (not a quote).';
+    }
+  });
+  document.getElementById('p-request').addEventListener('click', function () {
+    var f = document.getElementById('p-form');
+    f.hidden = !f.hidden;
+  });
+  document.getElementById('p-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    note('f-msg', 'Thanks. This placeholder does not send email yet. Our team will reply once it is connected.');
+  });
+  document.getElementById('p-save').addEventListener('click', function () {
+    note('p-msg-out', 'Placeholder: campaign plans are not stored yet.');
+  });
+
+  document.getElementById('perf-record').addEventListener('click', function () {
+    note('perf-msg', 'Placeholder: results entry is not available yet.');
+  });
+
+  function assistNote(text) {
+    var el = document.getElementById('assist-msg');
+    el.textContent = text;
+    el.hidden = false;
+  }
+  var askBox = document.getElementById('ask-box');
+  document.getElementById('chat-btn').addEventListener('click', function () {
+    askBox.hidden = !askBox.hidden;
+    if (!askBox.hidden) { document.getElementById('ask-input').focus(); }
+  });
+  document.getElementById('ask-close').addEventListener('click', function () {
+    askBox.hidden = true;
+  });
+  var sessionId = 'web-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  document.getElementById('ask-send').addEventListener('click', function () {
+    var input = document.getElementById('ask-input');
+    var question = input.value.trim();
+    if (!question) { assistNote('Type a question first.'); return; }
+    assistNote('Thinking...');
+    fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: question, sessionId: sessionId })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+      .then(function (res) {
+        if (res.ok) {
+          input.value = '';
+          askBox.hidden = true;
+          assistNote(res.data.reply);
+        } else {
+          assistNote(res.data.error || 'Something went wrong. Try again.');
+        }
+      })
+      .catch(function () {
+        assistNote('Chat could not be reached. Check your connection and try again.');
+      });
+  });
+  document.getElementById('voice-btn').addEventListener('click', function () {
+    assistNote('Voice chat is coming soon. No AI is connected in this version.');
+  });
+})();
+</script>
+</body>
+</html>
